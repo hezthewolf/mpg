@@ -32,9 +32,31 @@ plt.title("Vehicle weight vs Fuel efficiency")
 X = data["weight"].to_numpy()
 y = data["mpg"].to_numpy()
 
-print(X.shape)
-print(y.shape)
+
+#                          SPLITTING OBSERVATIONS
+rng = np.random.default_rng(seed = 42) #So that results are reproducible
+
+indices = rng.permutation(len(X))
+
+X = X[indices]
+y = y[indices]
+
+split_index = int(0.8 * len(X))
+
+X_train = X[:split_index]
+X_test = X[split_index:]
+
+y_train = y[:split_index]
+y_test = y[split_index:]
+
+print(f"Training observations: {len(X_train)}")
+print(f"Testing observations: {len(X_test)}")
+
+print(f"Training X shape: {X_train.shape}")
+print(f"Testing X shape: {X_test.shape}")
+print(f"Training y shape: {y_train.shape}")
+print(f"Testing shape: {y_test.shape}")
 
 
 print(data.shape)
-print(data.describe())
+# print(data.describe())
