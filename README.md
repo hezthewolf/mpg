@@ -14,7 +14,7 @@ To begin, I chose a single feature (Weight) and I determined that weight was a g
 I then introduced new features (cylinders, displacement, horsepower, and model_year). 
 Increasing my iterations from 1000 to 10000 improved my predictions and lowered the MAE from ~5 to ~3 meaning the predicted MPG was, on average, closer to the actual MPG.
 
-![Actual v Predicted MPG with regression line](image.png)
+<img src="./images/actual_v_predicted_mpg_multi1.png" alt="Actual v Predicted MPG with regression line" width="300">
 
 
 #### Learning Log
