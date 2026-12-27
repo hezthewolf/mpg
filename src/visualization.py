@@ -6,9 +6,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from main import *
 
 
-
-
-
 plt.scatter(y_test, predictions, alpha=0.7)
 
 plt.plot([0, 50], [0, 50], linestyle="--")
