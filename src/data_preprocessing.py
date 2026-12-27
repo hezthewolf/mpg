@@ -29,11 +29,11 @@ data = clean_data(data)
 
 
 
-plt.scatter(data["weight"], data["mpg"])
+# plt.scatter(data["weight"], data["mpg"])
 
-plt.xlabel("Weight (lbs)")
-plt.ylabel("Fuel efficiency (mpg)")
-plt.title("Vehicle weight vs Fuel efficiency")
+# plt.xlabel("Weight (lbs)")
+# plt.ylabel("Fuel efficiency (mpg)")
+# plt.title("Vehicle weight vs Fuel efficiency")
 
 # plt.show()
 
@@ -62,7 +62,7 @@ def split_data(X, y):
 
     return X_train, X_test, y_train, y_test
 
-X_train, X_test, y_train, y_test = split_data(X, y)
+# X_train, X_test, y_train, y_test = split_data(X, y)
 
 # print(f"Training observations: {len(X_train)}")
 # print(f"Testing observations: {len(X_test)}")

@@ -11,20 +11,12 @@ features = ["cylinders", "displacement", "horsepower", "weight", "model_year"]
 X = data[features].to_numpy(dtype=float)
 y = data["mpg"].to_numpy(dtype=float)
 
+# Getting split data and feature scaling
 X_train, X_test, y_train, y_test = split_data(X, y)
 X_train /= 1000
 X_test /= 1000
 
-# w, b, J_history = gradient_descent(
-#     X_train,
-#     y_train,
-#     w_in=0,
-#     b_in=0,
-#     alpha=0.01,
-#     num_iters=1000
-# )
-
-w = np.zeros(5)
+w = np.zeros(X.shape[1])
 b = 0.0
 
 dj_dw, dj_db = compute_gradient(X_train, y_train, w, b)
@@ -33,25 +25,38 @@ print("dj_dw:", dj_dw)
 print("dj_dw shape:", dj_dw.shape)
 print("dj_db:", dj_db)
 
+# Run Gradient Descent
+w, b, J_history = gradient_descent(
+    X_train,
+    y_train,
+    w_in=w,
+    b_in=b,
+    alpha=0.01,
+    num_iters=10000
+)
+
 # print("Weight:", w)
 # print("Bias:", b)
 # print("Training cost:", compute_cost(X_train, y_train, w, b))
 
 
-# predictions = compute_model_output(X_test, w, b)
-# sorted_indices = np.argsort(X_test)
-
-# X_sorted = X_test[sorted_indices]
-# predictions_sorted = predictions[sorted_indices]
 
 
-# test_cost = compute_cost(X_test, y_test, w, b)
-# test_rmse = np.sqrt(2 * test_cost)
-# test_mae = np.mean(np.abs(predictions - y_test))
+predictions = compute_model_output(X_test, w, b)
+sorted_indices = np.argsort(X_test)
 
-# print("Test cost:", test_cost)
-# print("Test RMSE:", test_rmse)
-# print("Test MAE:", test_mae)
+X_sorted = X_test[sorted_indices]
+predictions_sorted = predictions[sorted_indices]
+
+
+test_cost = compute_cost(X_test, y_test, w, b)
+test_rmse = np.sqrt(2 * test_cost)
+test_mae = np.mean(np.abs(predictions - y_test))
+
+print("Test cost:", test_cost)
+print("Test RMSE:", test_rmse)
+print("Test MAE:", test_mae)
+print(J_history[-5:])
 
 #                                    PLOT REGRESSION LINE
 
