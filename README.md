@@ -1,7 +1,7 @@
 In this project I want to predict the miles per gallon(MPG) of a vehicle given its characteristics such as Horsepower, Displacement, Weight among others. I chose this as part of my Machine Learning journey and as a challenge I have to implement all the functions such as gradient descent from scratch.
 
 #### Dataset
-I am using the Auto MPG dataset from the UCI Machine Learning Repository. It has 398 Instances and 7 Features.
+I am using the [Auto MPG dataset](https://uci-ics-mlr-prod.aws.uci.edu/dataset/9/auto%2Bmpg?utm_source=chatgpt.com) from the UCI Machine Learning Repository. It has 398 Instances and 7 Features.
 
 #### Data Preprocessing
 The first step was exploring the data and looking for missing values. Most of the features had all their values but Horsepower was missing a few values.
