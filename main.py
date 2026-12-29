@@ -13,8 +13,10 @@ y = data["mpg"].to_numpy(dtype=float)
 
 # Getting split data and feature scaling
 X_train, X_test, y_train, y_test = split_data(X, y)
-X_train /= 1000
-X_test /= 1000
+mu = X_train.mean(axis=0)
+sigma = X_train.std(axis=0)
+X_train = (X_train - mu) / sigma
+X_test = (X_test - mu) / sigma
 
 w = np.zeros(X.shape[1])
 b = 0.0
@@ -43,6 +45,10 @@ w, b, J_history = gradient_descent(
 
 
 predictions = compute_model_output(X_test, w, b)
+my_car = np.array([8, 312, 168, 3678, 84], dtype=float)
+my_car_scaled = (my_car - mu) / sigma
+print("----------")
+print(compute_model_output(my_car_scaled, w, b))
 sorted_indices = np.argsort(X_test)
 
 X_sorted = X_test[sorted_indices]
@@ -52,6 +58,17 @@ predictions_sorted = predictions[sorted_indices]
 test_cost = compute_cost(X_test, y_test, w, b)
 test_rmse = np.sqrt(2 * test_cost)
 test_mae = np.mean(np.abs(predictions - y_test))
+
+baseline_prediction = np.mean(y_train)
+
+baseline_predictions = np.full(shape=len(y_test), fill_value=baseline_prediction)
+
+baseline_rmse = np.sqrt( np.mean((baseline_predictions - y_test) ** 2))
+
+baseline_mae = np.mean(np.abs(baseline_predictions - y_test))
+
+print("Baseline RMSE:", baseline_rmse)
+print("Baseline MAE:", baseline_mae)
 
 print("Test cost:", test_cost)
 print("Test RMSE:", test_rmse)
